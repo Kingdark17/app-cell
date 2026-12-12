@@ -1,12 +1,12 @@
 // Service worker do saldo: deixa o app abrir offline.
 // Ao mudar qualquer arquivo do app, aumente a versão abaixo para os celulares pegarem a atualização.
-const V = 'saldo-v2';
+const V = 'saldo-v3';
 const SHELL = ['./', './index.html', './app.js', './firebase-config.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './maskable-512.png', './apple-touch-icon.png'];
 const EXTRA = ['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()

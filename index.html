@@ -409,6 +409,6 @@ if(C&&C.apiKey){
  }catch(e){console.error(e);window.saldoStart(null,'Não consegui carregar o Firebase. Confira a internet e abra de novo.')}
 }else if(!window.saldoTestBackend){window.saldoStart(null,'Falta configurar o Firebase: cole a configuração do seu projeto no arquivo firebase-config.js.')}
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(r=>r.update())}</script>
 </body>
 </html>
