@@ -174,7 +174,8 @@ function busy(btn,on,txt){btn.disabled=on;if(on){btn.dataset.t=btn.textContent;b
 function onUser(u){
  if(unwatch){unwatch();unwatch=null}
  items=new Map();cfg={budget:0};store=null;gotTx=false;
- if(!u){U=null;show('loginView');return}
+ if(!u){U=null;hidePw();show('loginView');return}
+ hidePw();
  U=u;setName(u.name||pendingName,u.email);
  show('appView');setView();
  $('#status').textContent='Sincronizando…';
@@ -211,6 +212,17 @@ $('#signupForm').addEventListener('submit',async e=>{
 $('#toSignup').addEventListener('click',()=>{$('#sEmail').value=$('#lEmail').value;show('signupView');$('#sName').focus()});
 ['#toLogin','#toLogin2'].forEach(s=>$(s).addEventListener('click',()=>show('loginView')));
 $('#logout').addEventListener('click',()=>{if(B){location.hash='';B.out()}});
+
+
+// mostrar/ocultar senha
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+document.querySelectorAll('input[type=password]').forEach(inp=>{
+ const w=document.createElement('div');w.className='pw';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+ const b=document.createElement('button');b.type='button';b.className='eye';b.innerHTML=EYE;b.setAttribute('aria-label','Mostrar senha');w.appendChild(b);
+ b.addEventListener('click',e=>{e.preventDefault();const show=inp.type==='password';inp.type=show?'text':'password';b.innerHTML=show?EYE_OFF:EYE;b.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');inp.focus({preventScroll:true})});
+});
+const hidePw=()=>document.querySelectorAll('.pw input').forEach(i=>{i.type='password';const b=i.nextElementSibling;b.innerHTML=EYE;b.setAttribute('aria-label','Mostrar senha')});
 
 // instalar
 let deferred=null;
